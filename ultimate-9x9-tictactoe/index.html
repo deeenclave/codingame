@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>9x9 Ultimate Tic-Tac-Toe</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <h1>Ultimate 9x9 Tic-Tac-Toe + Flip Coin</h1>
+      <p class="subtitle">
+        Win mini 3x3 boards, chain macro lines, and use one Flip Coin at the perfect moment.
+      </p>
+
+      <section class="scoreboard" aria-live="polite">
+        <div class="score">Player X: <strong id="score-x">0</strong> <span id="flip-x" class="flip-state">🪙 ready</span></div>
+        <div class="score">Player O: <strong id="score-o">0</strong> <span id="flip-o" class="flip-state">🪙 ready</span></div>
+        <div class="turn" id="turn-indicator">Turn: X</div>
+      </section>
+
+      <div id="game-board" class="game-board" role="grid" aria-label="9 by 9 tic tac toe board"></div>
+
+      <section class="controls">
+        <button id="flip-btn" type="button">Use Flip Coin</button>
+        <button id="confirm-flip-btn" type="button" disabled>Confirm Flip</button>
+        <button id="cancel-flip-btn" type="button" disabled>Cancel</button>
+      </section>
+
+      <section class="legend">
+        <p><strong>Points:</strong> Mini-board win +1, each macro line of three mini-board wins +3.</p>
+        <p><strong>Flip Coin:</strong> Once per player, pick an unfinished mini-board (4+ marks) and flip up to 2 opponent marks. You skip your next turn after using it.</p>
+      </section>
+
+      <div id="status" class="status" aria-live="assertive"></div>
+      <details class="how-to-play">
+        <summary>How to play</summary>
+        <ol>
+          <li>On your turn, place your mark in a highlighted mini-board cell.</li>
+          <li>Win a mini-board by making 3 in a row inside that 3x3 (+1 point).</li>
+          <li>Each line of 3 won mini-boards on the macro board gives +3 bonus points.</li>
+          <li>You can use <strong>Flip Coin</strong> once: choose an eligible mini-board (4+ marks) and flip up to 2 opponent marks.</li>
+          <li>After using Flip Coin, you must skip your next turn.</li>
+          <li>When all 9 mini-boards are resolved, highest score wins.</li>
+        </ol>
+      </details>
+
+      <button id="reset-btn" type="button">New Game</button>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
